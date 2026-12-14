@@ -189,3 +189,15 @@ body{font-size:16px;line-height:1.6}
 .persona .persona-p,.deck,.prose{font-size:.92rem!important}
 .mast p{font-size:1.15rem}
 }
+
+/* ===== Layar loading tiap buka/pindah halaman ===== */
+@view-transition{navigation:auto}
+body::after{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;
+background:#fff url('/assets/img/wantara-logo.png') center/72px no-repeat;
+animation:muat .7s ease forwards}
+[data-theme="dark"] body::after,body[data-theme="dark"]::after{background-color:#eee;filter:invert(1)}
+@keyframes muat{0%,60%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){
+@view-transition{navigation:none}
+body::after{display:none}
+}
