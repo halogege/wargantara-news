@@ -1,0 +1,3 @@
+{%- comment -%} Kotak foto. Kalau artikel tidak punya gambar, tampil placeholder seperti mockup. {%- endcomment -%}
+{%- assign img = include.doc.image -%}
+<div class="pic">{% if img != blank %}<img src="{{ img | relative_url }}" alt="{{ include.doc.title | escape }}" loading="lazy">{% else %}{{ include.teks | default: "Foto" }}{% endif %}</div>

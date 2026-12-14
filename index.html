@@ -1,0 +1,77 @@
+---
+layout: default
+---
+{%- comment -%}
+  HALAMAN DEPAN. Semua diisi otomatis dari folder _artikel. Kamu tidak perlu mengedit file ini.
+  Aturannya:
+  - Berita utama  = artikel terbaru yang dicentang "Berita utama". Kalau belum ada, artikel terbaru apa saja.
+  - Sorotan       = artikel yang dicentang "Sorotan" (maks. 5), terbaru dulu. Kalau belum ada yang dicentang, diisi artikel terbaru.
+  - Kolom Fana/Gaib = 3 artikel terbaru di rubrik itu.
+  - Persona       = artikel Persona terbaru.
+{%- endcomment -%}
+{%- assign semua = site.artikel | sort: "date" | reverse -%}
+{%- assign kandidat = semua | where_exp: "d", "d.utama == true" -%}
+{%- assign lead = kandidat | first -%}
+{%- unless lead -%}{%- assign lead = semua | first -%}{%- endunless -%}
+
+{%- if lead -%}
+<section class="lead">
+  {% include lead.html doc=lead %}
+  <aside class="side">
+    <h3>Sorotan</h3>
+    {%- assign n = 0 -%}
+    {%- for d in semua -%}
+      {%- if d.sorotan == true and d.url != lead.url and n < 5 -%}
+        {%- assign ekstra = false -%}{%- if n >= 2 -%}{%- assign ekstra = true -%}{%- endif -%}
+        {% include sorotan-item.html doc=d extra=ekstra %}
+        {%- assign n = n | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if n == 0 -%}
+      {%- for d in semua -%}
+        {%- if d.url != lead.url and n < 4 -%}
+          {%- assign ekstra = false -%}{%- if n >= 2 -%}{%- assign ekstra = true -%}{%- endif -%}
+          {% include sorotan-item.html doc=d extra=ekstra %}
+          {%- assign n = n | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </aside>
+</section>
+{%- else -%}
+<section class="lead"><div class="lead-main"><span class="tag">Belum terbit</span><h2>Belum ada kabar dari kedua dunia</h2><p class="deck">Tulis artikel pertama lewat Pages CMS, maka halaman ini terisi otomatis.</p></div></section>
+{%- endif -%}
+
+<section class="split">
+  <div class="col fana" id="fana">
+    <h3>Fana</h3>
+    <div class="sub">Kabar Dunia Manusia, termasuk yang janggal</div>
+    {%- assign fana = semua | where: "rubrik", "fana" -%}
+    {%- if fana.size == 0 -%}<div class="empty">Belum ada kabar.</div>{%- endif -%}
+    {%- for d in fana limit: 3 -%}{% include story.html doc=d n=forloop.index0 %}{%- endfor -%}
+    <a class="more" href="{{ '/fana/' | relative_url }}">Semua kabar Fana →</a>
+  </div>
+
+  <div class="col gaib" id="gaib">
+    <h3>Gaib</h3>
+    <div class="sub">Kabar Dunia Astral, hanya untuk yang diizinkan</div>
+    {%- assign gaib = semua | where: "rubrik", "gaib" -%}
+    {%- if gaib.size == 0 -%}<div class="empty">Belum ada kabar.</div>{%- endif -%}
+    {%- for d in gaib limit: 3 -%}{% include story.html doc=d n=forloop.index0 %}{%- endfor -%}
+    {% include gate.html %}
+    <a class="more only-open" href="{{ '/gaib/' | relative_url }}">Semua kabar Gaib →</a>
+  </div>
+</section>
+
+{%- assign persona = semua | where: "rubrik", "persona" | first -%}
+{%- if persona -%}
+<section class="persona">
+  <div><a class="pic-link" href="{{ persona.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include foto.html doc=persona teks="Foto tokoh" %}</a></div>
+  <div>
+    <div class="sec-title persona-title">Persona</div>
+    <h3 class="persona-h"><a href="{{ persona.url | relative_url }}">{{ persona.title }}</a></h3>
+    <p class="persona-p">{% include ringkas.html doc=persona %}</p>
+    <a class="more" href="{{ '/persona/' | relative_url }}">Semua Persona →</a>
+  </div>
+</section>
+{%- endif -%}

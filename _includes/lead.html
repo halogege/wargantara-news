@@ -1,0 +1,19 @@
+{%- assign d = include.doc -%}
+{%- assign r = site.data.rubrik | where: "kode", d.rubrik | first -%}
+{%- assign tag = d.label | default: r.label_utama -%}
+{%- assign oleh = d.penulis | default: "Redaksi WANTARA" -%}
+{%- capture ringkas %}{% include ringkas.html doc=d %}{% endcapture -%}
+{%- if d.rubrik == 'gaib' -%}
+<div class="lead-main only-locked">
+  <span class="tag">Gaib, terkunci</span>
+  <h2 aria-label="Judul disembunyikan"><span class="bar"></span><span class="bar w70"></span></h2>
+  <div class="gaib col" style="padding:18px;margin-top:8px">{% include gate.html %}</div>
+</div>
+{%- endif %}
+<div class="lead-main{% if d.rubrik == 'gaib' %} only-open{% endif %}">
+  <span class="tag">{{ tag }}</span>
+  <h2><a href="{{ d.url | relative_url }}">{{ d.title }}</a></h2>
+  <p class="deck">{{ ringkas }}</p>
+  <a class="pic-link" href="{{ d.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include foto.html doc=d teks="Foto utama" %}</a>
+  <div class="by">{{ oleh }} · {% include tanggal.html d=d.date pendek=true %}</div>
+</div>

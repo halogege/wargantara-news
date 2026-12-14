@@ -1,0 +1,43 @@
+# ===== Pengaturan dasar WANTARA =====
+title: WANTARA
+tagline: Warta Antara, surat kabar dua dunia
+description: WANTARA adalah surat kabar dua dunia, Dunia Manusia dan Dunia Astral. Seluruh isi adalah karya fiksi Wargantara.
+url: "https://news.wargantara.xyz"
+baseurl: ""
+lang: id
+timezone: Asia/Jakarta
+
+# true = tanggal yang lebih maju dari jam sekarang tetap langsung terbit.
+# Ini sengaja dinyalakan supaya artikel baru tidak "menghilang" gara-gara
+# selisih zona waktu antara Pages CMS dan Jakarta. Ganti ke false kalau
+# kamu mau tanggal masa depan ditahan sampai harinya tiba.
+future: true
+
+markdown: kramdown
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Semua artikel ada di folder _artikel (BUKAN _posts), jadi nama file
+# tidak perlu memuat tanggal. Tanggal diambil dari kolom "date".
+collections:
+  artikel:
+    output: true
+    permalink: /baca/:name/
+  halaman:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope: { path: "", type: "artikel" }
+    values: { layout: "post" }
+  - scope: { path: "", type: "halaman" }
+    values: { layout: "page" }
+
+exclude:
+  - README.md
+  - PANDUAN.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

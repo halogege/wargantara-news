@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{%- assign r = site.data.rubrik | where: "kode", page.rubrik | first -%}
+{%- assign tag = page.label | default: r.label_utama | default: "WANTARA" -%}
+{%- assign oleh = page.penulis | default: "Redaksi WANTARA" -%}
+{%- capture artikel_penuh -%}
+<article class="artikel">
+  <div class="artikel-in">
+    <span class="tag">{{ tag }}</span>
+    <h1>{{ page.title }}</h1>
+    {% if page.ringkasan != blank %}<p class="deck">{{ page.ringkasan }}</p>{% endif %}
+    {% if page.image != blank %}{% include foto.html doc=page %}{% endif %}
+    <div class="by">{{ oleh }} · {% include tanggal.html d=page.date %}</div>
+    <div class="prose">{{ content }}</div>
+    {% if r %}<a class="back" href="{{ r.url | relative_url }}">← Semua kabar {{ r.nama }}</a>{% endif %}
+  </div>
+</article>
+{%- endcapture -%}
+
+{%- if page.rubrik == 'gaib' -%}
+<div class="only-open">{{ artikel_penuh }}</div>
+<section class="split only-locked">
+  <div class="col gaib">
+    <span class="tag">Gaib, terkunci</span>
+    <h3 style="margin-top:6px">Gaib</h3>
+    <div class="sub">Kabar Dunia Astral, hanya untuk yang diizinkan</div>
+    <div class="story" aria-label="Isi disembunyikan"><span class="bar"></span><span class="bar s"></span></div>
+    <div class="story" aria-label="Isi disembunyikan"><span class="bar w1"></span><span class="bar s"></span></div>
+    {% include gate.html %}
+    <a class="more" href="{{ '/gaib/' | relative_url }}">← Kembali ke Gaib</a>
+  </div>
+</section>
+{%- else -%}
+{{ artikel_penuh }}
+{%- endif -%}

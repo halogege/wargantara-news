@@ -1,0 +1,3 @@
+{%- assign isi = include.doc.ringkasan -%}
+{%- if isi == blank -%}{%- assign isi = include.doc.excerpt | strip_html | strip_newlines | truncatewords: 26 -%}{%- endif -%}
+{{- isi -}}

@@ -1,0 +1,23 @@
+# Daftar rubrik. Urutan di sini = urutan di menu.
+# Kalau mau tambah rubrik baru: tambah blok di sini, tambah nilainya di
+# .pages.yml (bagian rubrik), dan bikin folder + index.md seperti /fana/.
+- kode: fana
+  nama: Fana
+  sub: Kabar Dunia Manusia, termasuk yang janggal
+  url: /fana/
+  label_utama: Fana
+- kode: gaib
+  nama: Gaib
+  sub: Kabar Dunia Astral, hanya untuk yang diizinkan
+  url: /gaib/
+  label_utama: Gaib
+- kode: lintas
+  nama: Lintas
+  sub: Kejadian yang melibatkan dua dunia, paling jarang terbit
+  url: /lintas/
+  label_utama: Lintas Batas, edisi langka
+- kode: persona
+  nama: Persona
+  sub: Sorotan tokoh, manusia atau entitas
+  url: /persona/
+  label_utama: Persona

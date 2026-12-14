@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-role="manusia">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<script>
+/* Jalan sebelum halaman digambar, supaya tidak ada kedipan tema/gerbang. */
+(function(){var d=document.documentElement,m=document.cookie.match(/(?:^|;\s*)wg-reader=([^;]+)/),r=m&&m[1];
+try{r=r||localStorage.getItem('wg-reader')}catch(e){}
+if(r!=='manusia'&&r!=='perbatasan'&&r!=='entitas'){r='manusia';d.setAttribute('data-role-unset','1')}
+d.setAttribute('data-role',r);
+try{var t=localStorage.getItem('wg-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span id="tgl">{% include tanggal.html d=site.time %}</span>
+    <span class="edisi">Edisi Dunia Manusia dan Dunia Astral</span>
+    <button class="theme" id="who" type="button" aria-haspopup="dialog">Identitas</button>
+    <button class="theme" id="theme" type="button">Night Mode</button>
+  </div>
+
+  <header class="mast">
+    <img class="emblem" src="{{ '/assets/img/wantara-logo.png' | relative_url }}" alt="" aria-hidden="true">
+    <div class="mast-c">
+      <h1><a href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/wantara-wordmark.png' | relative_url }}" alt="WANTARA"></a></h1>
+      <p>{{ site.tagline }}</p>
+    </div>
+    <img class="emblem" src="{{ '/assets/img/wantara-logo.png' | relative_url }}" alt="" aria-hidden="true">
+  </header>
+
+  <div class="rubrik"><nav aria-label="Rubrik">
+    {%- for r in site.data.rubrik -%}<a href="{{ r.url | relative_url }}">{{ r.nama }}</a>{%- endfor -%}
+  </nav></div>
+
+  {{ content }}
+
+  <footer class="foot">
+    <div><strong>Kantor redaksi</strong><br>Tidak ada yang pernah menemukannya.</div>
+    <div><strong>Pendiri</strong><br>Tidak diketahui.</div>
+    <div><strong>Pemberitahuan</strong><br>Seluruh isi adalah karya fiksi Wargantara.</div>
+    <nav class="foot-links" aria-label="Tautan bawah">
+      {%- assign hal = site.halaman | sort: "urutan" -%}
+      {%- for h in hal %}<a href="{{ h.url | relative_url }}">{{ h.title }}</a>{% endfor %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="https://wargantara.xyz">Wargantara</a>
+    </nav>
+  </footer>
+</div>
+
+<dialog id="who-dlg" aria-labelledby="who-title">
+  <div class="dlg-in">
+    <div class="dlg-pre">Sebelum kamu membaca</div>
+    <h2 id="who-title">Dengan siapa kami bicara?</h2>
+    <p class="dlg-p">WANTARA terbit di dua dunia. Apa yang bisa kamu baca bergantung pada siapa kamu.</p>
+    <div class="opts">
+      <button type="button" data-role="manusia"><b>Saya manusia</b><span>Fana dan Lintas terbuka. Gaib tetap tertutup.</span></button>
+      <button type="button" data-role="perbatasan"><b>Saya ada di perbatasan</b><span>Fana dan Gaib sama-sama terbuka.</span></button>
+      <button type="button" data-role="entitas"><b>Saya entitas astral</b><span>Seluruh rubrik terbuka.</span></button>
+    </div>
+    <p class="dlg-note">Pilihanmu disimpan di browser ini. Kamu bisa mengubahnya kapan saja lewat tombol Identitas.</p>
+  </div>
+</dialog>
+
+<script src="{{ '/assets/js/wantara.js' | relative_url }}"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{%- assign d = include.doc -%}
+{%- assign r = site.data.rubrik | where: "kode", d.rubrik | first -%}
+{%- if d.rubrik == 'gaib' -%}
+<a class="item only-open{% if include.extra %} extra{% endif %}" href="{{ d.url | relative_url }}"><b>{{ r.nama }}</b><span>{{ d.title }}</span></a>
+<div class="item only-locked{% if include.extra %} extra{% endif %}"><b>Gaib, terkunci</b><span><i class="bar"></i><i class="bar w70"></i></span></div>
+{%- else -%}
+<a class="item{% if include.extra %} extra{% endif %}" href="{{ d.url | relative_url }}"><b>{{ r.nama }}</b><span>{{ d.title }}</span></a>
+{%- endif -%}

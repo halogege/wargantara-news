@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{%- assign r = site.data.rubrik | where: "kode", page.rubrik | first -%}
+{%- assign daftar = site.artikel | where: "rubrik", page.rubrik | sort: "date" | reverse -%}
+<section class="split">
+  <div class="col {% if page.rubrik == 'gaib' %}gaib{% else %}fana{% endif %}" id="{{ page.rubrik }}">
+    <h3>{{ r.nama }}</h3>
+    <div class="sub">{{ r.sub }}</div>
+    {% if daftar.size == 0 %}<div class="empty">Belum ada kabar di rubrik ini.</div>{% endif %}
+    {%- for d in daftar -%}{% include story.html doc=d n=forloop.index0 tgl=true %}{%- endfor -%}
+    {% if page.rubrik == 'gaib' %}{% include gate.html %}{% endif %}
+  </div>
+</section>

@@ -1,0 +1,13 @@
+{%- comment -%}
+  Satu item daftar berita. Parameter: doc, n (nomor urut, untuk variasi lebar bar), tgl (true = tampilkan tanggal).
+  Artikel Gaib dirender dua versi: terbuka dan tertutup. Yang tampil diatur CSS lewat data-role.
+{%- endcomment -%}
+{%- assign d = include.doc -%}
+{%- capture isi %}{% include ringkas.html doc=d %}{% endcapture -%}
+{%- if d.rubrik == 'gaib' -%}
+{%- assign k = include.n | default: 0 | modulo: 3 -%}
+<a class="story only-open" href="{{ d.url | relative_url }}"><h4>{{ d.title }}</h4><p>{{ isi }}</p>{% if include.tgl %}<span class="meta">{% include tanggal.html d=d.date pendek=true %}</span>{% endif %}</a>
+<div class="story only-locked" aria-label="Isi disembunyikan"><span class="bar{% if k == 1 %} w1{% elsif k == 2 %} w2{% endif %}"></span><span class="bar s"></span></div>
+{%- else -%}
+<a class="story" href="{{ d.url | relative_url }}"><h4>{{ d.title }}</h4><p>{{ isi }}</p>{% if include.tgl %}<span class="meta">{% include tanggal.html d=d.date pendek=true %}</span>{% endif %}</a>
+{%- endif -%}
