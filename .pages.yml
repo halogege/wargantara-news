@@ -1,0 +1,118 @@
+# Konfigurasi Pages CMS untuk WANTARA (sintaks dicek ke pagescms.org, Desember 2026)
+
+media:
+  input: assets/img/upload
+  output: /assets/img/upload
+  categories: [image]
+  rename: safe
+  maxsize: 3MB
+
+content:
+  - name: artikel
+    label: Artikel
+    type: collection
+    path: _artikel
+    icon: News01
+    create:
+      label: Tulis artikel baru
+    # Nama file = judul saja (tanpa tanggal), jadi mengganti tanggal TIDAK mengubah nama file/URL.
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, rubrik, date, utama, sorotan, published]
+      primary: title
+      sort: [date, title, rubrik]
+      search: [title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Judul
+        type: string
+        required: true
+      - name: rubrik
+        label: Rubrik
+        type: select
+        required: true
+        description: Menentukan artikel tampil di kolom/halaman mana.
+        options:
+          values:
+            - { value: fana, label: 'Fana (Dunia Manusia)' }
+            - { value: gaib, label: 'Gaib (Dunia Astral, tertutup untuk pembaca manusia)' }
+            - { value: lintas, label: 'Lintas (melibatkan dua dunia)' }
+            - { value: persona, label: 'Persona (sorotan tokoh)' }
+      - name: utama
+        label: Berita utama
+        type: boolean
+        default: false
+        description: Centang supaya jadi berita besar di halaman depan. Kalau beberapa artikel dicentang, yang tanggalnya terbaru yang dipakai.
+      - name: sorotan
+        label: Sorotan
+        type: boolean
+        default: false
+        description: Centang supaya muncul di kolom Sorotan di halaman depan (maksimal 5 terbaru yang tampil).
+      - name: date
+        label: Tanggal terbit
+        type: date
+        required: true
+        description: Boleh diganti ke tanggal lampau (backdate). Urutan di semua halaman mengikuti tanggal ini.
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
+      - name: ringkasan
+        label: Ringkasan
+        type: text
+        description: 1-2 kalimat. Tampil di kartu halaman depan dan daftar rubrik. Kosong = diambil dari awal isi.
+        options:
+          maxlength: 240
+      - name: image
+        label: Gambar
+        type: image
+      - name: penulis
+        label: Penulis (opsional)
+        type: string
+        description: Kosong = "Redaksi WANTARA".
+      - name: label
+        label: Label berita utama (opsional)
+        type: string
+        description: Teks kotak merah di atas judul besar. Kosong = nama rubrik ("Lintas Batas, edisi langka" untuk Lintas).
+      - name: published
+        label: Terbitkan
+        type: boolean
+        default: true
+        description: Matikan untuk menyimpan sebagai draf (tidak tampil di situs).
+      - name: body
+        label: Isi
+        type: rich-text
+
+  - name: halaman
+    label: Halaman (Tentang, Redaksi, dll)
+    type: collection
+    path: _halaman
+    icon: File02
+    create:
+      label: Tambah halaman
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, urutan]
+      primary: title
+    fields:
+      - name: title
+        label: Judul
+        type: string
+        required: true
+      - name: urutan
+        label: Urutan di footer
+        type: number
+        description: Angka kecil tampil lebih dulu.
+      - name: body
+        label: Isi
+        type: rich-text
+
+settings:
+  content:
+    merge: true
