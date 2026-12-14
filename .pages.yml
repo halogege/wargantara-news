@@ -86,6 +86,15 @@ content:
       - name: body
         label: Isi
         type: rich-text
+        options:
+          html:
+            keep: [div.tengah]
+          snippets:
+            - label: Teks tengah
+              source: |
+                <div class="tengah">
+                  <p>Tulis teks di sini.</p>
+                </div>
 
   - name: halaman
     label: Halaman (Tentang, Redaksi, dll)
@@ -112,6 +121,15 @@ content:
       - name: body
         label: Isi
         type: rich-text
+        options:
+          html:
+            keep: [div.tengah]
+          snippets:
+            - label: Teks tengah
+              source: |
+                <div class="tengah">
+                  <p>Tulis teks di sini.</p>
+                </div>
 
 settings:
   content:
