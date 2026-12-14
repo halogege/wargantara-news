@@ -23,4 +23,4 @@ Situs ini dapat menyimpan preferensi, seperti tema tampilan atau pilihan di gerb
 
 ## Pertanyaan
 
-Hubungi [@wgtr_id](https://x.com/wgtr_id).
+Hubungi [@wgtr_id](https://x.com/wgtr_id) atau [@wgtr_help](https://x.com/wgtr_help).
