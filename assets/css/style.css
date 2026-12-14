@@ -1,6 +1,6 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#fff;--surface:#f5f5f5;--border:#e0e0e0;--border2:#ccc;--ink:#111;--ink2:#333;--muted:#555;--red:#c0251a;--gold:#9a7e2a;
---mono:'Space Mono',monospace;--display:'Bebas Neue',sans-serif;--serif:'Helvetica Neue',Helvetica,Arial,sans-serif}
+--mono:'Space Mono',monospace;--display:'Bebas Neue',sans-serif;--serif:'Helvetica Neue',Helvetica,Arial,sans-serif;--head:'Noto Serif Display',serif}
 [data-theme="dark"]{--bg:#111;--surface:#1c1c1c;--border:#2a2a2a;--border2:#383838;--ink:#f0ece3;--ink2:#c8c2b4;--muted:#a09a8c;--red:#e0453a;--gold:#d4b050}
 body{background:var(--bg);color:var(--ink);font-family:var(--serif);-webkit-text-size-adjust:100%;text-size-adjust:100%;line-height:1.6;transition:background .3s,color .3s}
 a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
@@ -168,3 +168,6 @@ html:not([data-role="manusia"]) .only-locked{display:none!important}
 
 /* Sembunyikan link RSS di footer (file feed.xml tetap ada) */
 .foot-links a[href$="feed.xml"]{display:none}
+
+/* Judul tetap serif, teks lainnya Helvetica */
+.lead h2,.artikel h1,.story h4,.item span,.persona-h,dialog h2{font-family:var(--head)}
