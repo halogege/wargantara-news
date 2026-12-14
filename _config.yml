@@ -29,6 +29,8 @@ collections:
     permalink: /:name/
 
 defaults:
+  - scope: { path: "" }
+    values: { image: /assets/img/default-share.jpg }
   - scope: { path: "", type: "artikel" }
     values: { layout: "post" }
   - scope: { path: "", type: "halaman" }
