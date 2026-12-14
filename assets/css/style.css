@@ -201,3 +201,9 @@ animation:muat .7s ease forwards}
 @view-transition{navigation:none}
 body::after{display:none}
 }
+
+/* ===== Isi artikel dan halaman: rata kiri-kanan ===== */
+.prose p,.prose li{text-align:justify;hyphens:auto;overflow-wrap:break-word}
+.prose .tengah,.prose .tengah p,.prose .tengah li{text-align:center;hyphens:manual}
+.prose table{display:block;overflow-x:auto;border-collapse:collapse;margin:0 0 1.1em}
+.prose th,.prose td{border:1px solid var(--border2);padding:8px 10px;text-align:left}
